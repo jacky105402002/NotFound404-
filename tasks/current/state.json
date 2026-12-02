@@ -171,25 +171,25 @@
         {
           "id": "test-unit",
           "result": "pass",
-          "evidence": "tasks/current/reports/node-001/attempt-05/test-unit.json",
+          "evidence": "tasks/current/reports/node-001/attempt-06/test-unit.json",
           "kind": "test"
         },
         {
           "id": "test-browser",
           "result": "pass",
-          "evidence": "tasks/current/reports/node-001/attempt-05/test-browser.json",
+          "evidence": "tasks/current/reports/node-001/attempt-06/test-browser.json",
           "kind": "test"
         },
         {
           "id": "review-01",
           "result": "pass",
-          "evidence": "tasks/current/reports/node-001/attempt-05/review.json",
+          "evidence": "tasks/current/reports/node-001/attempt-06/review.json",
           "kind": "review"
         },
         {
           "id": "docs-01",
           "result": "pass",
-          "evidence": "tasks/current/reports/node-001/attempt-05/docs.json",
+          "evidence": "tasks/current/reports/node-001/attempt-06/docs.json",
           "kind": "docs"
         }
       ],
@@ -201,8 +201,8 @@
         "AC-WEB-05",
         "AC-WEB-06"
       ],
-      "goal": "桌機與手機概念封面、服務複選與自填信稿、滑鼠互動效果",
-      "revision": "r4"
+      "goal": "桌機與手機採用 16:9 概念封面，維持諮詢及案例預覽互動",
+      "revision": "r5"
     },
     {
       "ac_ids": [
@@ -223,24 +223,24 @@
         {
           "id": "test-01",
           "kind": "test",
-          "evidence": "tasks/current/reports/node-002/attempt-04/test.json",
+          "evidence": "tasks/current/reports/node-002/attempt-05/test.json",
           "result": "pass"
         },
         {
           "id": "review-01",
           "kind": "review",
-          "evidence": "tasks/current/reports/node-002/attempt-04/review.json",
+          "evidence": "tasks/current/reports/node-002/attempt-05/review.json",
           "result": "pass"
         },
         {
           "id": "docs-01",
           "kind": "docs",
-          "evidence": "tasks/current/reports/node-002/attempt-04/docs.json",
+          "evidence": "tasks/current/reports/node-002/attempt-05/docs.json",
           "result": "pass"
         }
       ],
       "id": "node-002",
-      "revision": "r4",
+      "revision": "r5",
       "spec": "tasks/current/node-002.md",
       "owner": "release-manager",
       "evidence_files": [
