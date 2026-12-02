@@ -22,7 +22,21 @@ const feedback = document.querySelector('#form-feedback');
 const formState = document.querySelector('#form-state');
 const caseDialog = document.querySelector('#case-dialog');
 const summaryDialog = document.querySelector('#summary-dialog');
-const fields = {name: document.querySelector('#client-name'), email: document.querySelector('#client-email'), scope: document.querySelector('#project-scope')};
+const fields = {name: document.querySelector('#client-name'), email: document.querySelector('#client-email'), otherService: document.querySelector('#other-service'), scope: document.querySelector('#project-scope')};
+const otherOption = document.querySelector('#choose-other');
+function updateOtherService() {
+ const active = otherOption.checked;
+ document.querySelector('#other-service-field').hidden = !active;
+ fields.otherService.disabled = !active;
+ if (!active) {
+   fields.otherService.removeAttribute('aria-invalid');
+   document.querySelector('#otherService-error').textContent = '';
+ }
+}
+otherOption.addEventListener('change', updateOtherService);
+window.addEventListener('pageshow', updateOtherService);
+updateOtherService();
+
 let dialogTrigger = null;
 function openDialog(dialog, trigger) { dialogTrigger = trigger; dialog.showModal(); }
 document.querySelectorAll('dialog').forEach(dialog => {
@@ -52,7 +66,7 @@ document.querySelector('[data-consult]').addEventListener('click', () => {
 form.addEventListener('submit', event => {
  event.preventDefault();
  const raw = new FormData(form);
- const result = validateRequest({name:raw.get('name'),email:raw.get('email'),scope:raw.get('scope'),services:raw.getAll('services')});
+ const result = validateRequest({name:raw.get('name'),email:raw.get('email'),scope:raw.get('scope'),otherService:raw.get('otherService'),services:raw.getAll('services')});
  for (const [key,field] of Object.entries(fields)) {const error = result.errors[key]; document.querySelector('#'+key+'-error').textContent = error ?? ''; field.setAttribute('aria-invalid', error ? 'true':'false');}
  if (!result.valid) {feedback.textContent = '請修正標示的欄位後，再預覽需求。'; formState.textContent='CHECK INPUT'; fields[Object.keys(result.errors)[0]].focus();return;}
  const summary = document.querySelector('#summary-content'); summary.replaceChildren();
@@ -78,3 +92,34 @@ let queued=false;
 window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(()=>{updateNav();queued=false;});}},{passive:true});
 window.addEventListener('resize',updateNav);updateNav();
 
+
+const pointerMotion = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+const glow = document.createElement('div');
+glow.className = 'pointer-glow';
+glow.setAttribute('aria-hidden', 'true');
+
+function placeEffect(element, event) {
+ const surface = event.target.closest('dialog[open]') || document.body;
+ if (element.parentNode !== surface) surface.append(element);
+ element.style.transform = 'translate3d(' + event.clientX + 'px,' + event.clientY + 'px,0)';
+}
+
+document.addEventListener('pointermove', event => {
+ if (pointerMotion.matches && event.pointerType === 'mouse') placeEffect(glow, event);
+}, {passive: true});
+document.documentElement.addEventListener('pointerleave', () => glow.remove());
+window.addEventListener('blur', () => glow.remove());
+pointerMotion.addEventListener('change', () => {
+ if (!pointerMotion.matches) glow.remove();
+});
+
+document.addEventListener('pointerdown', event => {
+ if (!pointerMotion.matches || event.pointerType !== 'mouse' || event.button !== 0) return;
+ const ripple = document.createElement('div');
+ ripple.className = 'pointer-ripple';
+ ripple.setAttribute('aria-hidden', 'true');
+ placeEffect(ripple, event);
+ const ring = ripple.appendChild(document.createElement('span'));
+ ring.animate([{opacity: 1, transform: 'scale(.25)'}, {opacity: 0, transform: 'scale(1.5)'}],
+   {duration: 420, easing: 'ease-out'}).finished.then(() => ripple.remove());
+}, {passive: true});

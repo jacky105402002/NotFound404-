@@ -28,6 +28,23 @@ async page => {
  ok(await client.locator('a').getAttribute('href')==='https://judyworkshop.com/','客戶案例連到正式網站');
  await client.locator('img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
  ok(await page.locator('meta[name=robots]').getAttribute('content')==='index,follow','正式頁允許索引');
+ await page.locator('.case-cover').first().scrollIntoViewIfNeeded();
+ const covers=await page.locator('.case-cover').evaluateAll(async images=>{
+   await Promise.all(images.map(image=>image.decode()));
+   return images.map(image=>image.getBoundingClientRect().width>0 && image.naturalWidth>0);
+ });
+ ok(covers.length===3 && covers.every(Boolean),'桌機直接顯示三張概念設計封面');
+ await page.mouse.move(150,150);
+ ok(await page.locator('.pointer-glow').count()===0,'減少動態時不建立滑鼠光暈');
+ await page.emulateMedia({reducedMotion:'no-preference'});
+ await page.mouse.move(170,190);
+ await page.waitForSelector('.pointer-glow',{state:'attached'});
+ ok(await page.locator('.pointer-glow').evaluate(el=>el.getBoundingClientRect().x===170),'淺藍光暈跟隨滑鼠');
+ await page.mouse.down();
+ ok(await page.locator('.pointer-ripple span').count()===1,'滑鼠按下顯示波紋');
+ await page.mouse.up();
+ await page.locator('.pointer-ripple').waitFor({state:'detached'});
+ await page.emulateMedia({reducedMotion:'reduce'});
  const previews=page.locator('.case-media button');
  for(let i=0;i<3;i++){
    await previews.nth(i).click();ok(await page.locator('#case-dialog').evaluate(el=>el.open),'案例 '+i+' 開啟');
@@ -45,6 +62,11 @@ async page => {
  await page.locator('#preview-submit').click();
  ok(await page.locator('#client-email').getAttribute('aria-invalid')==='true','Email 無效標示');
  await page.locator('#client-email').fill('preview@example.com');
+ await page.locator('#choose-other').check();
+ await page.locator('#preview-submit').click();
+ ok(await page.locator('#other-service').evaluate(el=>el===document.activeElement),'其他未填寫時導向自填欄');
+ await page.locator('#other-service').fill('預約 & 訊息通知');
+ await page.getByLabel('課程與活動報名',{exact:true}).check();
  await page.locator('#project-scope').fill('<img src=x onerror=alert(1)>\n預計十二月上線');
  await page.locator('input[value="SEO 設定"]').check();
  await page.waitForLoadState('networkidle');
@@ -55,6 +77,7 @@ async page => {
  ok(await page.locator('#summary-content img').count()===0,'使用者文字不解讀成 HTML');
  ok((await page.locator('#summary-content').textContent()).includes('<img src=x'),'特殊內容以文字呈現');
  const draft=new URL(await page.locator('#compose-mail').getAttribute('href'));
+ ok(draft.searchParams.get('body').includes('其他：預約 & 訊息通知')&&draft.searchParams.get('body').includes('課程與活動報名'),'新增選項與其他說明完整帶入信稿');
  ok(draft.protocol==='mailto:'&&draft.pathname==='jacky105402002@gmail.com','諮詢信使用指定的收件地址');
  ok(draft.searchParams.get('body').includes('preview@example.com')&&draft.searchParams.get('body').includes('SEO 設定'),'信稿包含聯絡方式與勾選服務');
  ok(draft.searchParams.get('body').includes('<img src=x onerror=alert(1)>\r\n預計十二月上線'),'信稿保留簡述與換行');
@@ -65,9 +88,12 @@ async page => {
  ok(requests.length===0,'表單互動沒有網路請求');
  page.off('request',onRequest);
  ok(await page.evaluate(()=>localStorage.length===0&&sessionStorage.length===0&&document.cookie===''),'沒有持久資料或 cookie');
+ await page.locator('#choose-other').uncheck();
+ ok(await page.locator('#other-service').isDisabled()&&await page.locator('#other-service').isHidden(),'取消其他時收起自填欄');
  await page.locator('input[name="services"]').evaluateAll(inputs=>inputs.forEach(input=>{input.checked=false;}));
  await page.locator('#project-scope').fill('');
  await page.locator('#preview-submit').click();
+ ok(!(await page.locator('#compose-mail').getAttribute('href')).includes(encodeURIComponent('訊息通知')),'取消其他後不寄入先前文字');
  ok((await page.locator('#summary-content').textContent()).includes('尚未選擇'),'未選服務可正常預覽');
  await page.keyboard.press('Escape');
  await page.reload();await page.evaluate(()=>document.fonts.ready);

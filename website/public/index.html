@@ -90,7 +90,24 @@
 <div class="form-shell mono"><strong>&gt;_ REQUEST_SHELL.v2</strong><span id="form-state">AWAITING INPUT</span></div>
 <p class="preview-notice">填寫後可開啟 Email 草稿，確認內容後再寄出。</p>
 <div class="field-row"><div class="field"><label for="client-name">您的稱呼 <span>/ NAME *</span></label><input id="client-name" name="name" required maxlength="80" placeholder="例如：Alex Chen" aria-describedby="name-error"><span class="field-error" id="name-error"></span></div><div class="field"><label for="client-email">聯絡電子郵件 <span>/ EMAIL *</span></label><input id="client-email" name="email" type="email" inputmode="email" required maxlength="254" placeholder="name@company.com" aria-describedby="email-error"><span class="field-error" id="email-error"></span></div></div>
-<fieldset><legend>感興趣的服務項目 <span>/ 可複選</span></legend><div class="checkbox-grid"><label class="checkbox-option"><input type="checkbox" name="services" value="官方網站架設" checked><span>官方網站架設</span></label><label class="checkbox-option"><input type="checkbox" name="services" value="SEO 設定" ><span>SEO 設定</span></label><label class="checkbox-option"><input type="checkbox" name="services" value="GA4 串接數據報表" ><span>GA4 串接數據報表</span></label><label class="checkbox-option"><input type="checkbox" name="services" value="AI 工作流管理教學" ><span>AI 工作流管理教學</span></label></div></fieldset>
+<fieldset><legend>感興趣的服務項目 <span>/ 可複選</span></legend><div class="checkbox-grid">
+  <label class="checkbox-option"><input type="checkbox" name="services" value="官方網站架設" checked><span>官方網站架設</span></label>
+  <label class="checkbox-option"><input type="checkbox" name="services" value="SEO 設定"><span>SEO 設定</span></label>
+  <label class="checkbox-option"><input type="checkbox" name="services" value="GA4 串接數據報表"><span>GA4 串接數據報表</span></label>
+  <label class="checkbox-option"><input type="checkbox" name="services" value="AI 工作流管理教學"><span>AI 工作流管理教學</span></label>
+  <label class="checkbox-option"><input type="checkbox" name="services" value="網站改版與手機版優化"><span>網站改版與手機版優化</span></label>
+  <label class="checkbox-option"><input type="checkbox" name="services" value="單頁活動網站"><span>單頁活動網站</span></label>
+  <label class="checkbox-option"><input type="checkbox" name="services" value="課程與活動報名"><span>課程與活動報名</span></label>
+  <label class="checkbox-option"><input type="checkbox" name="services" value="表單與第三方工具串接"><span>表單與第三方工具串接</span></label>
+  <label class="checkbox-option"><input type="checkbox" name="services" value="網站維護與內容更新"><span>網站維護與內容更新</span></label>
+  <label class="checkbox-option"><input type="checkbox" name="services" value="其他" id="choose-other" aria-controls="other-service-field"><span>其他</span></label>
+</div>
+<div id="other-service-field" class="field" hidden>
+  <label for="other-service">其他服務內容（必填）</label>
+  <input id="other-service" name="otherService" maxlength="160" required disabled aria-describedby="otherService-error" placeholder="請簡述您想討論的服務">
+  <span class="field-error" id="otherService-error"></span>
+</div>
+</fieldset>
 <div class="field"><label for="project-scope">專案簡述與預計時程 <span>/ PROJECT SCOPE</span></label><textarea id="project-scope" name="scope" rows="5" maxlength="2000" placeholder="描述您的需求、預計上線時間，或想改善的工作流程…" aria-describedby="scope-error"></textarea><span class="field-error" id="scope-error"></span></div>
 <div class="form-actions"><span class="mono"><span class="icon" aria-hidden="true">visibility</span> EMAIL DRAFT</span><button id="preview-submit" class="button" type="submit" disabled><span class="icon" aria-hidden="true">terminal</span>整理 Email 內容</button></div>
 <p id="form-feedback" class="form-feedback" role="status" aria-live="polite"></p>
