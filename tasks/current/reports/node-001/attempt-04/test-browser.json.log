@@ -1,0 +1,76 @@
+["node","-e","const fs=require('node:fs'),{chromium}=require('playwright');(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});try{const run=eval('('+fs.readFileSync('website/tests/browser-check.js','utf8').replaceAll('website/qa/',require('node:os').tmpdir()+'/')+')');const r=await run(await b.newPage());console.log(r.assertions.join('\\n'));}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});"]
+無水平溢出 320
+主標題留在自身欄位 320
+主標文字無裁切 320
+無水平溢出 390
+主標題留在自身欄位 390
+主標文字無裁切 390
+無水平溢出 700
+主標題留在自身欄位 700
+主標文字無裁切 700
+無水平溢出 701
+主標題留在自身欄位 701
+主標文字無裁切 701
+無水平溢出 768
+主標題留在自身欄位 768
+主標文字無裁切 768
+無水平溢出 950
+主標題留在自身欄位 950
+主標文字無裁切 950
+無水平溢出 1024
+主標題留在自身欄位 1024
+主標文字無裁切 1024
+無水平溢出 1280
+主標題留在自身欄位 1280
+主標文字無裁切 1280
+無水平溢出 1440
+主標題留在自身欄位 1440
+主標文字無裁切 1440
+無水平溢出 1920
+主標題留在自身欄位 1920
+主標文字無裁切 1920
+桌機服務導覽
+首件案例為永香工作室
+客戶案例連到正式網站
+正式頁允許索引
+案例 0 開啟
+案例 0 原始封面載入
+案例 0 Escape 返回焦點
+案例 1 開啟
+案例 1 原始封面載入
+案例 1 Escape 返回焦點
+案例 2 開啟
+案例 2 原始封面載入
+案例 2 Escape 返回焦點
+空白送出焦點第一錯誤
+稱呼必填錯誤
+Email 無效標示
+有效資料顯示需求摘要
+摘要反映複選服務
+使用者文字不解讀成 HTML
+特殊內容以文字呈現
+諮詢信使用指定的收件地址
+信稿包含聯絡方式與勾選服務
+信稿保留簡述與換行
+摘要焦點限制於視窗 0
+摘要焦點限制於視窗 1
+摘要焦點限制於視窗 2
+摘要焦點限制於視窗 3
+摘要焦點限制於視窗 4
+返回修改保留草稿
+表單互動沒有網路請求
+沒有持久資料或 cookie
+未選服務可正常預覽
+重新整理清除草稿
+手機底部導覽
+手機三張原始封面及填滿 geometry
+手機諮詢導覽
+行動導覽固定且內容留白
+reduced-motion 停用閃爍
+四套本機字體可用
+鍵盤 skip link
+無 JavaScript 或 console error: 
+所有資源 HTTP 成功: 
+網站全程無外部請求
+停用 JavaScript 不可送出
+停用 JavaScript 顯示操作說明

@@ -23,6 +23,11 @@ async page => {
  await page.screenshot({path:'website/qa/desktop.png',fullPage:true});
  await page.locator('.desktop-nav a[href="#services"]').click();
  ok(await page.evaluate(()=>location.hash==='#services'),'桌機服務導覽');
+ const client=page.locator('#showcase article').first();
+ ok((await client.innerText()).includes('Judy，永香工作室'),'首件案例為永香工作室');
+ ok(await client.locator('a').getAttribute('href')==='https://judyworkshop.com/','客戶案例連到正式網站');
+ await client.locator('img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+ ok(await page.locator('meta[name=robots]').getAttribute('content')==='index,follow','正式頁允許索引');
  const previews=page.locator('.case-media button');
  for(let i=0;i<3;i++){
    await previews.nth(i).click();ok(await page.locator('#case-dialog').evaluate(el=>el.open),'案例 '+i+' 開啟');
@@ -49,6 +54,10 @@ async page => {
  ok((await page.locator('#summary-content').textContent()).includes('SEO 設定'),'摘要反映複選服務');
  ok(await page.locator('#summary-content img').count()===0,'使用者文字不解讀成 HTML');
  ok((await page.locator('#summary-content').textContent()).includes('<img src=x'),'特殊內容以文字呈現');
+ const draft=new URL(await page.locator('#compose-mail').getAttribute('href'));
+ ok(draft.protocol==='mailto:'&&draft.pathname==='jacky105402002@gmail.com','諮詢信使用指定的收件地址');
+ ok(draft.searchParams.get('body').includes('preview@example.com')&&draft.searchParams.get('body').includes('SEO 設定'),'信稿包含聯絡方式與勾選服務');
+ ok(draft.searchParams.get('body').includes('<img src=x onerror=alert(1)>\r\n預計十二月上線'),'信稿保留簡述與換行');
  for(let i=0;i<5;i++){await page.keyboard.press('Tab');ok(await page.locator('#summary-dialog').evaluate(el=>el.contains(document.activeElement)),'摘要焦點限制於視窗 '+i);}
  await page.screenshot({path:'website/qa/summary.png'});
  await page.getByRole('button',{name:'返回修改'}).click();

@@ -7,8 +7,8 @@ node website/server.mjs
 ```
 開啟 http://127.0.0.1:4174/ 。結束時 Ctrl+C。也可在 Windows 執行 website/start-preview.cmd。
 ## 內容
-桌機與手機響應式首頁、四項服務、三個概念案例詳情，以及只在本機產生摘要的諮詢表單。沒有資料傳送、儲存、分析追蹤或後端。網站目前使用 noindex。
+[官網](https://notfound404-production.up.railway.app/) 提供四項服務、Judy 永香工作室委託案例、三個概念設計及 Email 專案諮詢。訪客可直接寫信，或從需求摘要開啟信稿並自行寄出。
 ## 驗證與接續
 操作及測試見 [網站說明](website/README.md)，設計見 [實作設計](docs/website-design.md)。唯一狀態在 tasks/current/state.json，驗證紀錄在 tasks/current/reports/node-001/。
-尚未 commit、push 或部署。案例與聯絡方式待正式核實；不可把預覽當正式上線網站。上游 tasks/validation 與 docs/releases 仍只代表工作流測試。
+main 連動 Railway 自動部署，詳見 [部署說明](DEPLOYMENT.md)。上游 tasks/validation 與 docs/releases 仍只代表工作流測試。
 

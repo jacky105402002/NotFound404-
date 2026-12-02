@@ -58,7 +58,11 @@ form.addEventListener('submit', event => {
  const summary = document.querySelector('#summary-content'); summary.replaceChildren();
  const rows = [['稱呼 / NAME',result.data.name],['電子郵件 / EMAIL',result.data.email],['服務項目 / SERVICES',result.data.services.join('、') || '尚未選擇'],['專案簡述 / SCOPE',result.data.scope || '尚未填寫']];
  for (const [label,value] of rows) {const dt=document.createElement('dt');dt.textContent=label;const dd=document.createElement('dd');dd.textContent=value;summary.append(dt,dd);}
- feedback.textContent='摘要已在本機產生，資料未送出。';formState.textContent='PREVIEW READY';
+ const body = rows.map(([label, value]) => label + '：' + value).join('\n\n').replace(/\r?\n/g, '\r\n');
+ const contact = document.querySelector('#contact-email');
+ document.querySelector('#compose-mail').href = contact.href + '&body=' + encodeURIComponent(body);
+ feedback.textContent='信稿已備妥，請在郵件程式中寄出。';
+ formState.textContent='DRAFT READY';
  openDialog(summaryDialog,submit);
 });
 form.addEventListener('input', event => {

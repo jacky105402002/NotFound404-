@@ -6,7 +6,7 @@ Railway 使用 repository 根目錄的 Dockerfile，啟動 `node production.mjs`
 Railway source 設為指定 repo/main，啟用自動部署；healthcheck 使用 /，public networking 使用 Railway 網域。
 ## 驗證與限制
 執行 `node --test website/tests/*.test.mjs`。發布後驗證 HTTPS、首頁、CSS/module/圖片與工作流檔案 404。
-公開版本仍是「預覽表單」：不會發送、持久化資料或接上真實聯絡管道。保留 noindex 及概念案例標示；公開不代表正式營運文案已核實。
+正式版允許索引，提供客戶委託案例及 Email 信稿。發布後核對 canonical、案例網址與截圖，以及 mailto 的收件人與內容。
 ## 回復
 Railway Deployments 對上一個成功 deployment 執行 rollback，或 git revert 對應功能提交後 push main。首次發布若未通過，修正後重新部署；不 force push、不改動本機已啟動的伺服器。
 ## 版本與證據

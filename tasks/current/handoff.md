@@ -1,5 +1,8 @@
 # 工作室專案交接
-## 最新交接：GitHub 與 Railway 已上線
+## 2026-12-02 官網更新
+使用者授權更新 main 並由 Railway 自動部署。首頁以實際案例與專案諮詢為主要入口，Judy 永香工作室列為客戶委託。表單產生 mailto 信稿，由訪客確認寄出。正式網址允許索引。
+
+## 2026-11-06 GitHub 與 Railway 已上線
 2026-11-06 使用者後續明確授權 push/deploy，取代下方歷史範圍。NotFound404 V2 已推送到 jacky105402002/NotFound404- main，Railway 已連動自動部署。
 公開網站：https://notfound404-production.up.railway.app/ 。實際發布、smoke、限制與回復方式見 [release-record.md](release-record.md)，唯一狀態仍為 state.json。
 保留預覽表單、不寄送／持久化、概念案例與 noindex。既有 Railway App 為所有儲存庫存取，本輪未更動其權限。

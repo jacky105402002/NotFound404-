@@ -21,7 +21,7 @@
         "id": "AC-WEB-03"
       },
       {
-        "description": "無傳送的表單預覽與驗證",
+        "description": "諮詢表單驗證與 Email 信稿，網站不儲存表單資料",
         "id": "AC-WEB-04"
       },
       {
@@ -162,32 +162,34 @@
         "docs/intake.md",
         "README.md",
         "AGENTS.md",
-        "ai-workflow/tool-map.md"
+        "ai-workflow/tool-map.md",
+        "website/public/assets/judy-calendar.jpg",
+        "website/public/assets/judy-course.jpg"
       ],
       "id": "node-001",
       "checks": [
         {
           "id": "test-unit",
           "result": "pass",
-          "evidence": "tasks/current/reports/node-001/attempt-03/test-unit.json",
+          "evidence": "tasks/current/reports/node-001/attempt-04/test-unit.json",
           "kind": "test"
         },
         {
           "id": "test-browser",
           "result": "pass",
-          "evidence": "tasks/current/reports/node-001/attempt-03/test-browser.json",
+          "evidence": "tasks/current/reports/node-001/attempt-04/test-browser.json",
           "kind": "test"
         },
         {
           "id": "review-01",
           "result": "pass",
-          "evidence": "tasks/current/reports/node-001/attempt-03/review.json",
+          "evidence": "tasks/current/reports/node-001/attempt-04/review.json",
           "kind": "review"
         },
         {
           "id": "docs-01",
           "result": "pass",
-          "evidence": "tasks/current/reports/node-001/attempt-03/docs.json",
+          "evidence": "tasks/current/reports/node-001/attempt-04/docs.json",
           "kind": "docs"
         }
       ],
@@ -199,8 +201,8 @@
         "AC-WEB-05",
         "AC-WEB-06"
       ],
-      "goal": "完成可操作的 V2 本機網站預覽",
-      "revision": "r2"
+      "goal": "完成正式首頁、客戶案例、Email 諮詢與搜尋索引設定",
+      "revision": "r3"
     },
     {
       "ac_ids": [
@@ -221,24 +223,24 @@
         {
           "id": "test-01",
           "kind": "test",
-          "evidence": "tasks/current/reports/node-002/attempt-02/test.json",
+          "evidence": "tasks/current/reports/node-002/attempt-03/test.json",
           "result": "pass"
         },
         {
           "id": "review-01",
           "kind": "review",
-          "evidence": "tasks/current/reports/node-002/attempt-02/review.json",
+          "evidence": "tasks/current/reports/node-002/attempt-03/review.json",
           "result": "pass"
         },
         {
           "id": "docs-01",
           "kind": "docs",
-          "evidence": "tasks/current/reports/node-002/attempt-02/docs.json",
+          "evidence": "tasks/current/reports/node-002/attempt-03/docs.json",
           "result": "pass"
         }
       ],
       "id": "node-002",
-      "revision": "r2",
+      "revision": "r3",
       "spec": "tasks/current/node-002.md",
       "owner": "release-manager",
       "evidence_files": [
@@ -295,8 +297,8 @@
       "sources_checked": [
         "先前 Figma 檢查：缺提交與狀態規格"
       ],
-      "answer": "可操作但不傳送資料的預覽版",
-      "resolution_source": "2026-11-06 使用者本對話明確回覆"
+      "answer": "產生 mailto 信稿，由訪客透過郵件程式寄至 jacky105402002@gmail.com",
+      "resolution_source": "2026-12-02 使用者確認收件信箱與發布"
     },
     {
       "id": "Q-GOV",
