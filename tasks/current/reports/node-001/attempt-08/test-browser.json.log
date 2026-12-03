@@ -1,0 +1,6 @@
+["node","-e","const fs=require('node:fs'),{chromium}=require('playwright');(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/chromium',args:['--no-sandbox']});try{const run=eval('('+fs.readFileSync('website/tests/browser-check.js','utf8').replaceAll('website/qa/',require('node:os').tmpdir()+'/')+')');const r=await run(await b.newPage());console.log(r.assertions.join('\\n'));}finally{await b.close()}})().catch(e=>{console.error(e);process.exitCode=1});"]
+locator.evaluateAll: Target page, context or browser has been closed
+    at eval (<anonymous>:60:37)
+    at async [eval]:1:314 {
+  log: []
+}

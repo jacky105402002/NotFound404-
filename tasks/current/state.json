@@ -169,32 +169,35 @@
         "website/public/projects/cyberpulse.html",
         "website/public/projects/judy.html",
         "website/public/projects/nexuspay.html",
-        "website/public/pointer-effects.js"
+        "website/public/pointer-effects.js",
+        "website/public/assets/judy-course-list.jpg",
+        "website/public/assets/judy-enrollment.jpg",
+        "website/public/assets/judy-cooking-form.jpg"
       ],
       "id": "node-001",
       "checks": [
         {
           "id": "test-unit",
           "result": "pass",
-          "evidence": "tasks/current/reports/node-001/attempt-07/test-unit.json",
+          "evidence": "tasks/current/reports/node-001/attempt-09/test-unit.json",
           "kind": "test"
         },
         {
           "id": "test-browser",
           "result": "pass",
-          "evidence": "tasks/current/reports/node-001/attempt-07/test-browser.json",
+          "evidence": "tasks/current/reports/node-001/attempt-09/test-browser.json",
           "kind": "test"
         },
         {
           "id": "review-01",
           "result": "pass",
-          "evidence": "tasks/current/reports/node-001/attempt-07/review.json",
+          "evidence": "tasks/current/reports/node-001/attempt-09/review.json",
           "kind": "review"
         },
         {
           "id": "docs-01",
           "result": "pass",
-          "evidence": "tasks/current/reports/node-001/attempt-07/docs.json",
+          "evidence": "tasks/current/reports/node-001/attempt-09/docs.json",
           "kind": "docs"
         }
       ],
@@ -206,8 +209,8 @@
         "AC-WEB-05",
         "AC-WEB-06"
       ],
-      "goal": "作品統一展示、Judy 案例介紹及三頁預留子頁",
-      "revision": "r6"
+      "goal": "擴充 Judy 課程網站案例，呈現課程分類、日期查詢、手機與報名情境",
+      "revision": "r7"
     },
     {
       "ac_ids": [
@@ -228,24 +231,24 @@
         {
           "id": "test-01",
           "kind": "test",
-          "evidence": "tasks/current/reports/node-002/attempt-06/test.json",
+          "evidence": "tasks/current/reports/node-002/attempt-08/test.json",
           "result": "pass"
         },
         {
           "id": "review-01",
           "kind": "review",
-          "evidence": "tasks/current/reports/node-002/attempt-06/review.json",
+          "evidence": "tasks/current/reports/node-002/attempt-08/review.json",
           "result": "pass"
         },
         {
           "id": "docs-01",
           "kind": "docs",
-          "evidence": "tasks/current/reports/node-002/attempt-06/docs.json",
+          "evidence": "tasks/current/reports/node-002/attempt-08/docs.json",
           "result": "pass"
         }
       ],
       "id": "node-002",
-      "revision": "r6",
+      "revision": "r7",
       "spec": "tasks/current/node-002.md",
       "owner": "release-manager",
       "evidence_files": [

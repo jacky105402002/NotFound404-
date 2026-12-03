@@ -56,8 +56,11 @@ async page => {
    await page.reload();
    ok((await page.locator('h1').textContent())===title,'獨立網址可直接載入 '+title);
    if (i===0) {
-     ok(await page.locator('main figure').count()===2,'Judy 子頁有兩張實際畫面');
-     await page.locator('main img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+     ok(await page.locator('main figure').count()===5,'Judy 案例含目錄、月曆、手機課程、報名指引及烹飪表單實景');
+     for (const img of await page.locator('main img').all()) {
+       await img.scrollIntoViewIfNeeded();
+       await img.evaluate(el=>el.decode());
+     }
      ok(await page.locator('a[href="https://judyworkshop.com/"]').count()===1,'Judy 子頁連到客戶網站');
    } else {
      ok(await page.locator('main > *').count()===1,'預留頁僅保留標題 '+title);
