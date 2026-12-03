@@ -82,3 +82,37 @@
 @media (prefers-reduced-motion: reduce) {
   .pointer-glow, .pointer-ripple { display: none; }
 }
+
+.client-project.project-link { display: grid; }
+.project-link { display: block; color: inherit; }
+.project-link:focus-visible { outline: 3px solid var(--cyan); outline-offset: -3px; }
+.case-card:focus-within { outline: 2px solid var(--cyan); }
+.project-link:hover h3, .project-link:focus-visible h3 { color: var(--cyan); }
+#showcase .case-grid { margin-top: 24px; }
+.case-meta { position: relative; padding-right: 44px; }
+.case-meta .work-type { display: flex; align-items: center; gap: 6px; margin: 0 0 6px; font-size: 12px; }
+.work-arrow { position: absolute; right: 18px; bottom: 19px; color: var(--accent); }
+.project-page { padding-bottom: 0; }
+.back-to-work { display: inline-flex; align-items: center; min-height: 44px; color: var(--cyan); }
+.header-inner .back-to-work { margin-left: auto; font-size: 14px; }
+.project-story { padding-block: clamp(40px, 6vw, 84px); }
+.project-story h1 { font-size: clamp(36px, 5vw, 72px); line-height: 1.12; letter-spacing: -.045em; }
+.story-row { display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); align-items: center; gap: clamp(24px, 6vw, 84px); }
+.story-copy { max-width: 34em; }
+.story-copy .eyebrow { margin-bottom: 18px; }
+.story-copy p:not(.eyebrow) { margin-top: 16px; line-height: 1.85; color: var(--muted); }
+.story-copy .story-lead { font-size: clamp(19px, 2vw, 26px); color: var(--text); }
+.story-copy .button { margin-top: 24px; }
+.story-figure { margin: 0; padding: clamp(14px, 3vw, 38px); background: #e9ded2; border-radius: 8px; color: #534438; }
+.story-figure img { display: block; width: 100%; height: auto; border-radius: 6px; box-shadow: 0 8px 25px #483c3029; }
+.story-figure figcaption { margin-top: 14px; font-size: 13px; text-align: center; }
+.course-row { grid-template-columns: minmax(0, .75fr) minmax(0, 1.25fr); margin-top: clamp(32px, 6vw, 80px); }
+.course-row h2 { font-size: clamp(26px, 3vw, 40px); line-height: 1.35; }
+.phone-figure { grid-column: 1; grid-row: 1; }
+.phone-figure img { max-width: 230px; margin-inline: auto; }
+.course-row .story-copy { grid-column: 2; }
+.story-actions { margin-top: 40px; padding-top: 24px; border-top: 1px solid #ffffff24; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; }
+@media (max-width: 700px) {
+  .story-row { grid-template-columns: 1fr; }
+  .course-row .story-copy, .phone-figure { grid-column: auto; grid-row: auto; }
+}

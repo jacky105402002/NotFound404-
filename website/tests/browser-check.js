@@ -25,7 +25,7 @@ async page => {
  ok(await page.evaluate(()=>location.hash==='#services'),'桌機服務導覽');
  const client=page.locator('#showcase article').first();
  ok((await client.innerText()).includes('Judy，永香工作室'),'首件案例為永香工作室');
- ok(await client.locator('a').getAttribute('href')==='https://judyworkshop.com/','客戶案例連到正式網站');
+ ok(await client.locator('a').getAttribute('href')==='/projects/judy.html','首頁精選作品連到 Judy 介紹頁');
  await client.locator('img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
  ok(await page.locator('meta[name=robots]').getAttribute('content')==='index,follow','正式頁允許索引');
  await page.locator('.case-cover').first().scrollIntoViewIfNeeded();
@@ -40,18 +40,30 @@ async page => {
  await page.mouse.move(170,190);
  await page.waitForSelector('.pointer-glow',{state:'attached'});
  ok(await page.locator('.pointer-glow').evaluate(el=>el.getBoundingClientRect().x===170),'淺藍光暈跟隨滑鼠');
+ await page.locator('#showcase h2').hover();
  await page.mouse.down();
  ok(await page.locator('.pointer-ripple span').count()===1,'滑鼠按下顯示波紋');
  await page.mouse.up();
  await page.locator('.pointer-ripple').waitFor({state:'detached'});
  await page.emulateMedia({reducedMotion:'reduce'});
- const previews=page.locator('.case-media button');
- for(let i=0;i<3;i++){
-   await previews.nth(i).click();ok(await page.locator('#case-dialog').evaluate(el=>el.open),'案例 '+i+' 開啟');
-   await page.locator('#case-dialog-image').evaluate(img=>img.decode());
-   ok(await page.locator('#case-dialog-image').evaluate(img=>img.naturalWidth>0),'案例 '+i+' 原始封面載入');
-   await page.keyboard.press('Escape');
-   ok(await previews.nth(i).evaluate(el=>el===document.activeElement),'案例 '+i+' Escape 返回焦點');
+ const cards=page.locator('#showcase article .project-link');
+ const titles=['Judy，永香工作室','CyberPulse 智能數據戰情室','NexusPay 跨境支付品牌官網','AutoOps 企業自動化 Agent'];
+ ok(await cards.count()===titles.length,'同一作品區展示四張卡片');
+ for (const [i,title] of titles.entries()) {
+   const path=await cards.nth(i).getAttribute('href');
+   await cards.nth(i).click();
+   ok(new URL(page.url()).pathname===path,'作品卡開啟獨立頁面 '+title);
+   await page.reload();
+   ok((await page.locator('h1').textContent())===title,'獨立網址可直接載入 '+title);
+   if (i===0) {
+     ok(await page.locator('main figure').count()===2,'Judy 子頁有兩張實際畫面');
+     await page.locator('main img').evaluateAll(images=>Promise.all(images.map(img=>img.decode())));
+     ok(await page.locator('a[href="https://judyworkshop.com/"]').count()===1,'Judy 子頁連到客戶網站');
+   } else {
+     ok(await page.locator('main > *').count()===1,'預留頁僅保留標題 '+title);
+   }
+   await page.getByRole('link',{name:'返回作品案例'}).first().click();
+   ok(new URL(page.url()).hash==='#showcase','返回首頁作品區 '+title);
  }
  await page.locator('.desktop-nav a[href="#contact"]').click();
  await page.locator('#preview-submit').click();

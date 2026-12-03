@@ -1,26 +1,9 @@
+import './pointer-effects.js';
 import { validateRequest } from './validation.mjs';
-const projects = [
-  {
-    "title": "CyberPulse 智能數據戰情室",
-    "image": "assets/mobile-25a51.png",
-    "description": "整合數據視覺化、事件摘要與 AI 輔助判讀的介面概念。此案例展示資訊層級與操作設計，並非已交付客戶專案。"
-  },
-  {
-    "title": "NexusPay 跨境支付品牌官網",
-    "image": "assets/mobile-7495a.png",
-    "description": "以金融科技為主題，探索品牌敘事、產品資訊與清楚行動路徑的官網概念。內容及情境皆為設計示範。"
-  },
-  {
-    "title": "AutoOps 企業自動化 Agent",
-    "image": "assets/mobile-7a02f.png",
-    "description": "將多步驟任務整理為可追蹤的流程介面，展示 AI 工作流的視覺化可能性。此示意不連接或執行真實自動化。"
-  }
-];
 const form = document.querySelector('#request-form');
 const submit = document.querySelector('#preview-submit');
 const feedback = document.querySelector('#form-feedback');
 const formState = document.querySelector('#form-state');
-const caseDialog = document.querySelector('#case-dialog');
 const summaryDialog = document.querySelector('#summary-dialog');
 const fields = {name: document.querySelector('#client-name'), email: document.querySelector('#client-email'), otherService: document.querySelector('#other-service'), scope: document.querySelector('#project-scope')};
 const otherOption = document.querySelector('#choose-other');
@@ -52,17 +35,6 @@ document.querySelectorAll('dialog').forEach(dialog => {
  dialog.addEventListener('close', () => { dialogTrigger?.focus({preventScroll:true}); });
  dialog.addEventListener('click', event => { if (event.target === dialog) {const r = dialog.getBoundingClientRect(); if (event.clientX < r.left || event.clientX > r.right || event.clientY < r.top || event.clientY > r.bottom) dialog.close();} });
 });
-document.querySelectorAll('[data-case]').forEach(button => button.addEventListener('click', () => {
- const project = projects[Number(button.dataset.case)];
- document.querySelector('#case-dialog-title').textContent = project.title;
- const image = document.querySelector('#case-dialog-image'); image.src = project.image; image.alt = project.title + '概念介面';
- document.querySelector('#case-dialog-description').textContent = project.description;
- openDialog(caseDialog,button);
-}));
-document.querySelector('[data-consult]').addEventListener('click', () => {
- caseDialog.close();
- requestAnimationFrame(() => { location.hash = 'contact'; fields.name.focus({preventScroll:true}); document.querySelector('#contact').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'}); });
-});
 form.addEventListener('submit', event => {
  event.preventDefault();
  const raw = new FormData(form);
@@ -91,35 +63,3 @@ function updateNav(){const top=window.scrollY+window.innerHeight*.25;let active=
 let queued=false;
 window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(()=>{updateNav();queued=false;});}},{passive:true});
 window.addEventListener('resize',updateNav);updateNav();
-
-
-const pointerMotion = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
-const glow = document.createElement('div');
-glow.className = 'pointer-glow';
-glow.setAttribute('aria-hidden', 'true');
-
-function placeEffect(element, event) {
- const surface = event.target.closest('dialog[open]') || document.body;
- if (element.parentNode !== surface) surface.append(element);
- element.style.transform = 'translate3d(' + event.clientX + 'px,' + event.clientY + 'px,0)';
-}
-
-document.addEventListener('pointermove', event => {
- if (pointerMotion.matches && event.pointerType === 'mouse') placeEffect(glow, event);
-}, {passive: true});
-document.documentElement.addEventListener('pointerleave', () => glow.remove());
-window.addEventListener('blur', () => glow.remove());
-pointerMotion.addEventListener('change', () => {
- if (!pointerMotion.matches) glow.remove();
-});
-
-document.addEventListener('pointerdown', event => {
- if (!pointerMotion.matches || event.pointerType !== 'mouse' || event.button !== 0) return;
- const ripple = document.createElement('div');
- ripple.className = 'pointer-ripple';
- ripple.setAttribute('aria-hidden', 'true');
- placeEffect(ripple, event);
- const ring = ripple.appendChild(document.createElement('span'));
- ring.animate([{opacity: 1, transform: 'scale(.25)'}, {opacity: 0, transform: 'scale(1.5)'}],
-   {duration: 420, easing: 'ease-out'}).finished.then(() => ripple.remove());
-}, {passive: true});
